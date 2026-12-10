@@ -233,6 +233,17 @@ m64p_error PluginSearchLoad(m64p_handle ConfigUI)
                 }
             }
         }
+        /* An obsolete video plugin in a saved profile should fall back to the default. */
+        if (type == M64PLUGIN_GFX && !use_dummy && g_PluginMap[i].handle == NULL)
+        {
+            osal_lib_search *curr = lib_filelist;
+            while (curr != NULL && g_PluginMap[i].handle == NULL)
+            {
+                if (strcmp(curr->filename, DEFAULT_VIDEO_PLUGIN) == 0)
+                    PluginLoadTry(curr->filepath, i);
+                curr = curr->next;
+            }
+        }
         /* As a last resort, search for any appropriate plugin in search directory */
         if (!use_dummy && g_PluginMap[i].handle == NULL)
         {

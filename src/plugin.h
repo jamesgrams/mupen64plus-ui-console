@@ -27,6 +27,8 @@
 #include "m64p_types.h"
 #include "osal_preproc.h"
 
+#define DEFAULT_VIDEO_PLUGIN "mupen64plus-video-rice" OSAL_DLL_EXTENSION
+
 extern m64p_error PluginSearchLoad(m64p_handle ConfigUI);
 extern m64p_error PluginUnload(void);
 
